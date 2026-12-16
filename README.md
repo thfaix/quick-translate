@@ -4,6 +4,8 @@ A GNOME Shell top bar indicator that translates text with Google Translate:
 type or paste in its dropdown, or select text anywhere and press
 `Super+Alt+T` to translate it.
 
+<img width="420" alt="The dropdown: language buttons with a swap between them, the text box, and links to Google Translate, copy and preferences" src="assets/screenshot-dropdown.png" />
+
 ## Features
 
 - **Top bar dropdown** with the languages (from, swap, to), the text to
