@@ -1,0 +1,14 @@
+{
+  "uuid": "quick-translate@thfaix.github.io",
+  "name": "Quick Translate",
+  "description": "Translate text with Google Translate from the top bar. Type or paste in the dropdown, or select text anywhere and press Super+Alt+T to translate it. Unofficial; the text you translate is sent to Google.",
+  "shell-version": [
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "url": "https://github.com/thfaix/quick-translate",
+  "settings-schema": "org.gnome.shell.extensions.quick-translate",
+  "version-name": "1.0.0"
+}

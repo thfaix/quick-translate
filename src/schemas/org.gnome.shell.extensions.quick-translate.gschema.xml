@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.quick-translate"
+          path="/org/gnome/shell/extensions/quick-translate/">
+    <key name="source-language" type="s">
+      <default>'auto'</default>
+      <summary>Language to translate from, as a Google Translate code, or auto to detect it</summary>
+    </key>
+    <key name="target-language" type="s">
+      <default>'en'</default>
+      <summary>Language to translate to, as a Google Translate code</summary>
+    </key>
+    <key name="shortcut" type="as">
+      <default><![CDATA[['<Super><Alt>t']]]></default>
+      <summary>Keyboard shortcut that opens the dropdown</summary>
+    </key>
+    <key name="translate-selection" type="b">
+      <default>true</default>
+      <summary>Translate the selected text when the shortcut opens the dropdown</summary>
+    </key>
+  </schema>
+</schemalist>
