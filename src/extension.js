@@ -156,8 +156,8 @@ class Indicator extends PanelMenu.Button {
         });
         popup.add_child(this._entry);
 
-        // The translation, and what happened to it.
-        const result = new St.BoxLayout({...VERTICAL, style_class: 'qt-result'});
+        // The translation, and what happened to it; hidden while both are empty.
+        const result = this._result = new St.BoxLayout({...VERTICAL, style_class: 'qt-result'});
         const outputBox = new St.BoxLayout({...VERTICAL});
         this._output = new St.Label({text: '', style_class: 'qt-output'});
         wrap(this._output.clutter_text);
@@ -315,6 +315,7 @@ class Indicator extends PanelMenu.Button {
         this._output.text = output;
         this._output.visible = output !== '';
         this._status.text = status;
+        this._result.visible = output !== '' || status !== '';
         this._copyButton.reactive = output !== '';
     }
 
@@ -353,6 +354,7 @@ class Indicator extends PanelMenu.Button {
         const [from, to] = this._languages();
         const cancellable = this._cancellable = new Gio.Cancellable();
         this._status.text = 'Translating…';
+        this._result.visible = true;
         try {
             const {text: output, detected} = await this._request(text, from, to, cancellable);
             // A newer request, or the extension was disabled meanwhile.
