@@ -71,7 +71,7 @@ export default class QuickTranslatePrefs extends ExtensionPreferences {
 
         const shortcut = new Adw.PreferencesGroup({
             title: 'Shortcut',
-            description: 'Opens the dropdown from anywhere. Edit it in the same form, then press Enter; leave it empty to turn it off',
+            description: 'Opens the dropdown from anywhere. None is set by default: type one such as &lt;Super&gt;&lt;Alt&gt;t, then press Enter; leave it empty to turn it off',
         });
         page.add(shortcut);
         shortcut.add(shortcutRow(settings));

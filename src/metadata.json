@@ -1,7 +1,7 @@
 {
   "uuid": "quick-translate@thfaix.github.io",
   "name": "Quick Translate",
-  "description": "Translate text with Google Translate from the top bar. Type or paste in the dropdown, or select text anywhere and press Super+Alt+T to translate it. Unofficial; the text you translate is sent to Google.",
+  "description": "Translate text with Google Translate from the top bar. Type or paste in the dropdown, or set a keyboard shortcut in the preferences to translate the selected text. Clipboard access: your shortcut reads the selected text (the primary selection), and the copy button writes the translation to the clipboard. Unofficial; the text you translate is sent to Google.",
   "shell-version": [
     "48",
     "49",

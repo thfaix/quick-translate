@@ -1,8 +1,8 @@
 # Quick Translate
 
 A GNOME Shell top bar indicator that translates text with Google Translate:
-type or paste in its dropdown, or select text anywhere and press
-`Super+Alt+T` to translate it.
+type or paste in its dropdown, or select text anywhere and press a shortcut
+you set to translate it.
 
 <img width="420" alt="The dropdown: language buttons with a swap between them, the text box, and links to Google Translate, copy and preferences" src="assets/screenshot-dropdown.png" />
 
@@ -17,8 +17,8 @@ type or paste in its dropdown, or select text anywhere and press
   `Enter` picks the first match. The dropdown keeps the last languages used.
 - **Swap** the languages and the texts in one click, even from a detected
   language.
-- **Shortcut** (`Super+Alt+T` by default) that opens the dropdown with the
-  selected text already translated.
+- **Shortcut** that opens the dropdown with the selected text already
+  translated. None is set by default: choose one in the preferences.
 - **Copy** the translation, or **open it on the Google Translate website**.
 
 ## Requirements
@@ -66,10 +66,13 @@ gnome-extensions prefs quick-translate@thfaix.github.io
 |---|---|---|
 | From | Detect language, or any Google Translate language | Detect language |
 | To | any Google Translate language | English |
-| Shortcut | a GTK accelerator, such as `<Super><Alt>t`; empty turns it off | `<Super><Alt>t` |
+| Shortcut | a GTK accelerator, such as `<Super><Alt>t`; empty turns it off | none |
 | Translate the selected text | on / off | on |
 
 The languages chosen in the dropdown are saved to the same settings.
+
+There is no default shortcut: the extensions.gnome.org review guidelines do
+not allow one that reads the selection, so you pick your own.
 
 ## How it works
 
@@ -90,6 +93,10 @@ texts fit.
 
 Everything you translate is sent to Google. Do not translate what you would
 not paste into the Google Translate website. The extension keeps no history.
+
+The extension touches the clipboard only when you ask it to: your shortcut
+reads the selected text (the primary selection), and the copy button writes the
+translation to the clipboard.
 
 ## Development
 

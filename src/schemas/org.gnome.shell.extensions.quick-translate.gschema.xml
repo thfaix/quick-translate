@@ -11,8 +11,8 @@
       <summary>Language to translate to, as a Google Translate code</summary>
     </key>
     <key name="shortcut" type="as">
-      <default><![CDATA[['<Super><Alt>t']]]></default>
-      <summary>Keyboard shortcut that opens the dropdown</summary>
+      <default>[]</default>
+      <summary>Keyboard shortcut that opens the dropdown; none by default, as the review guidelines forbid a default shortcut that reads the selection</summary>
     </key>
     <key name="translate-selection" type="b">
       <default>true</default>
