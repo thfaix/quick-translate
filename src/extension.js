@@ -66,7 +66,7 @@ class Indicator extends PanelMenu.Button {
         });
         // The menu manager gives the focus to the menu once it is open, after
         // this handler: take it back for the entry when idle.
-        this.menu.connect('open-state-changed', (_menu, open) => {
+        this._menuId = this.menu.connect('open-state-changed', (_menu, open) => {
             if (!open) {
                 this._hidePicker();
                 return;
@@ -86,6 +86,9 @@ class Indicator extends PanelMenu.Button {
         this._cancellable?.cancel();
         this._cancellable = null;
         this._settings.disconnect(this._settingsId);
+        this.menu.disconnect(this._menuId);
+        this._filter.clutter_text.disconnect(this._filterChangedId);
+        this._filter.clutter_text.disconnect(this._filterActivateId);
         this._session.abort();
         this._session = null;
         super.destroy();
@@ -215,9 +218,9 @@ class Indicator extends PanelMenu.Button {
     _buildPicker() {
         this._picker = new St.BoxLayout({...VERTICAL, style_class: 'qt-picker', visible: false});
         this._filter = new St.Entry({hint_text: 'Search languages', can_focus: true, x_expand: true});
-        this._filter.clutter_text.connect('text-changed', () => this._filterPicker());
+        this._filterChangedId = this._filter.clutter_text.connect('text-changed', () => this._filterPicker());
         // Enter picks the first match.
-        this._filter.clutter_text.connect('activate', () => {
+        this._filterActivateId = this._filter.clutter_text.connect('activate', () => {
             const first = this._pickerItems.find(it => it.button.visible);
             if (first)
                 this._pick(first.code);
