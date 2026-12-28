@@ -146,11 +146,16 @@ class Indicator extends PanelMenu.Button {
         input.connect('key-press-event', (_actor, event) => {
             const key = event.get_key_symbol();
             const shift = event.get_state() & Clutter.ModifierType.SHIFT_MASK;
-            if ((key === Clutter.KEY_Return || key === Clutter.KEY_KP_Enter) && !shift) {
+            if (key !== Clutter.KEY_Return && key !== Clutter.KEY_KP_Enter)
+                return Clutter.EVENT_PROPAGATE;
+            if (shift) {
+                // Since GNOME 51, Clutter.Text does not insert the new line itself.
+                input.delete_selection();
+                input.insert_unichar('\n');
+            } else {
                 this._translateNow();
-                return Clutter.EVENT_STOP;
             }
-            return Clutter.EVENT_PROPAGATE;
+            return Clutter.EVENT_STOP;
         });
         this._entry.set_secondary_icon(new St.Icon({icon_name: 'edit-clear-symbolic', icon_size: 16}));
         this._entry.connect('secondary-icon-clicked', () => {
